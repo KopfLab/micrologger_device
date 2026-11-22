@@ -4,6 +4,10 @@ NB:
  - version changes at the 0.0.x level can be flashed at any time. They do make state changes and thus will resume their current state correctly after flash+restart.
 
 
+# version 1.8.2
+
+- update to SDDS_particleSpike 0.4.1: `getSddsSystem` no longer includes the readonly burst counters, so the `SYSTEM` values fit into the particle variable again (the publishing settings at the end of it were cut off). No state changes, can be flashed at any time.
+
 # version 1.8.0
 
 - update to SDDS_particleSpike 0.4.0: new saveable setting `SYSTEM.publishing.bursts.maxPoints` (default 512) queues a burst for publishing as soon as it reaches that many data points. New read-only `SYSTEM.publishing.bursts.points` shows how many data points are in the current burst. This changes the state structure, i.e. requires a state reset.
