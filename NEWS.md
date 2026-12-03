@@ -6,7 +6,6 @@ NB:
 
 # version 1.8.3
 
-- no state changes (the new `HARDWARE.temperature` variables are not saved), can be flashed at any time
 - temperature sensor calibration stored in the TMP117 itself (its EEPROM-backed offset register), so the calibration stays with the temperature board: enter the true current temperature in `HARDWARE.temperature.trueTemp_C` and set `HARDWARE.temperature.offsetAction=calibrate` to set the offset so the reading matches it (`clear` resets the offset to 0). The stored offset is shown in `HARDWARE.temperature.offset_C` (re-read whenever the sensor reconnects) and the result of the last offset action in `HARDWARE.temperature.offsetError`. The TMP117 applies the offset to every reading, so `environment.temperature_C` is calibrated without any further changes.
 
 # version 1.8.2
