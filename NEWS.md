@@ -4,6 +4,11 @@ NB:
  - version changes at the 0.0.x level can be flashed at any time. They do make state changes and thus will resume their current state correctly after flash+restart.
 
 
+# version 1.8.3
+
+- no state changes (the new `HARDWARE.temperature` variables are not saved), can be flashed at any time
+- temperature sensor calibration stored in the TMP117 itself (its EEPROM-backed offset register), so the calibration stays with the temperature board: enter the true current temperature in `HARDWARE.temperature.trueTemp_C` and set `HARDWARE.temperature.offsetAction=calibrate` to set the offset so the reading matches it (`clear` resets the offset to 0). The stored offset is shown in `HARDWARE.temperature.offset_C` (re-read whenever the sensor reconnects) and the result of the last offset action in `HARDWARE.temperature.offsetError`. The TMP117 applies the offset to every reading, so `environment.temperature_C` is calibrated without any further changes.
+
 # version 1.8.2
 
 - update to SDDS_particleSpike 0.4.1: `getSddsSystem` no longer includes the readonly burst counters, so the `SYSTEM` values fit into the particle variable again (the publishing settings at the end of it were cut off). No state changes, can be flashed at any time.

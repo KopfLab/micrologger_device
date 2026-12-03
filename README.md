@@ -245,3 +245,15 @@ Temperature and supply-power monitoring.
 ### HARDWARE
 
 An advanced, low-level menu (added at the end of the tree) that exposes direct access to every peripheral — the I2C IO expander, the digital potentiometers and amplifier gain circuit, the OPT101 light sensor, the TMP117 temperature sensor, the supply-voltage divider, the PCA9633 light/fan PWM driver, the Nidec motor, the OLED display, and the detected controller/sensor PCB versions. It is intended for diagnostics and calibration only; the `sensor`, `stirrer`, `lights`, and `environment` components above are the normal interface.
+
+#### Temperature sensor calibration (`HARDWARE.temperature`)
+
+The TMP117 can store a calibration offset in its own EEPROM. The offset stays with the temperature board when it is moved to a different µLogger, and the TMP117 applies it to every reading itself, so `temperature_C` (and `environment.temperature_C`) already include it.
+
+- **`temperature_C`** — _read-only_ — the calibrated temperature reading, in °C
+- **`offset_C`** — _read-only_ — the calibration offset currently stored in the TMP117, in °C
+- **`trueTemp_C`** — the true current temperature (e.g. from a reference thermometer next to the sensor), in °C; cleared after a successful calibration
+- **`offsetAction`** — `calibrate` sets the offset so that the reading matches `trueTemp_C` (the new offset is the old offset plus the difference between the true and measured temperature), `clear` resets the offset to 0; both are written to the TMP117's EEPROM
+- **`offsetError`** — _read-only_ — result of the last offset action (`none`, `noTrueTemp`, `failedConnect`, `failedRead`, `failedWrite`, `eepromBusy`, `failedVerify`)
+
+To calibrate, let the sensor equilibrate with a reference thermometer, then for example: `particle call <device> sdds "HARDWARE.temperature.trueTemp_C=25.3 HARDWARE.temperature.offsetAction=calibrate"`. The offset resolution is 7.8125 m°C. The EEPROM has limited write endurance, so calibrate when needed, not routinely.

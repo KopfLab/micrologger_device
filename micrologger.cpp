@@ -14,7 +14,7 @@ static TparticleSpike particleSpike(
     micrologger,       // SDDS tree
     "micrologger",     // device type
     "microloggerData", // data event
-    10802              // device version (1.0.0= 10000, 2.23.2 = 22302)
+    10803              // device version (1.0.0= 10000, 2.23.2 = 22302)
 );
 
 // stirrer speed data: the published (averaged) stirrer speed should only average steady stirring,
