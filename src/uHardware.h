@@ -369,7 +369,7 @@ public:
             // controller board version
             uint8_t b0 = digitalRead(MICROLOGGER_CONTROLLER_VERSION_PIN1) ? 1 : 0;
             uint8_t b1 = digitalRead(MICROLOGGER_CONTROLLER_VERSION_PIN2) ? 1 : 0;
-            uint8_t b2 = digitalRead(MICROLOGGER_CONTROLLER_VERSION_PIN1) ? 1 : 0;
+            uint8_t b2 = digitalRead(MICROLOGGER_CONTROLLER_VERSION_PIN3) ? 1 : 0;
             uint8_t version = (b2 << 2) | (b1 << 1) | b0;
             pcbVersions.controller = version + 1;
         };
